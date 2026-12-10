@@ -93,7 +93,7 @@ const CreateTaskForm: FC<TCreateTaskForm> = ({
         }
     };
 
-    const changeFolderSelect = (e: any) => {
+    const changeFolderSelect = (e: React.MouseEvent) => {
         e.preventDefault();
         setIsNewFolder(!isNewFolder);
         setFolder("");
