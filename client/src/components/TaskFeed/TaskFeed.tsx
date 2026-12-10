@@ -25,7 +25,8 @@ const TaskFeed: FC = () => {
 
     const statuses = TASK_STATUSES;
 
-    const getUsers = async () => {
+    useEffect(() => {
+        const getUsers = async () => {
         const projUsers = await getDocs(
             collection(db, "projects", user.userProjectId as string, "users")
         );
@@ -36,12 +37,10 @@ const TaskFeed: FC = () => {
         });
 
         setUsers([...(usersArr as TUser[])]);
-    };
-
-    useEffect(() => {
+        };
         try {
             getUsers();
-            onSnapshot(
+            const unsubscribe = onSnapshot(
                 collection(
                     db,
                     "projects",
@@ -65,6 +64,7 @@ const TaskFeed: FC = () => {
                     }
                 }
             );
+            return () => unsubscribe()
         } catch (err) {
             console.log(err);
         }
