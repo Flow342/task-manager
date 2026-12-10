@@ -31,24 +31,37 @@ const tasks = [
 
 const server = http.createServer((req, res) => {
     console.log(req.method, req.url);
+    let url = new URL(req.url, 'http://localhost')
 
     if (req.method == "GET") {
-        if (req.url == "/health") {
+        if (url.pathname == "/health") {
             res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify({ message: 'ok' }))
-        } else if (req.url == "/tasks") {
-            res.statusCode = 200;
+        } else if (url.pathname== "/tasks") {            res.statusCode = 200;
             res.setHeader('Content-Type', 'application/json');
-            res.end(JSON.stringify({ message: tasks }));
-        } else {
+            if (url.searchParams.get("x")) {
+                res.end(JSON.stringify({message: tasks.find(task => task.id == url.searchParams.get("x"))}))
+            } else {
+                res.end(JSON.stringify({ message: tasks }));
+            }
+            } else {
             res.statusCode = 404
             res.setHeader('Content-Type', 'application/json');
             res.end(JSON.stringify({ message: "Unreachable endpoint" }));
         }
     } else if (req.method == "POST") {
-        req.on('data', (chunk) => console.log('chunk:', chunk.length, 'bytes'));
-        req.on('end', () => { console.log('end'); res.end(); });
+        let body = ""
+        req.on('data', (chunk) => {
+            body+= chunk
+            console.log('chunk:', chunk.length, 'bytes')});
+        req.on('end', () => { 
+            body = JSON.parse(body)
+            let task = {id: tasks.length + 1, title: body.title, text: body.text}
+            tasks.push(task)
+            res.statusCode = 201
+            res.end(JSON.stringify({ message: task}));
+        });
     }
 })
 
