@@ -56,7 +56,14 @@ const server = http.createServer((req, res) => {
             body+= chunk
             console.log('chunk:', chunk.length, 'bytes')});
         req.on('end', () => { 
-            body = JSON.parse(body)
+            
+            try {
+                body = JSON.parse(body)
+            } catch (error) {
+                res.statusCode = 400
+                res.end(JSON.stringify({ message: "Invalid data"}));
+                return
+            }
             let task = {id: tasks.length + 1, title: body.title, text: body.text}
             tasks.push(task)
             res.statusCode = 201
