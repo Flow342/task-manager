@@ -13,7 +13,6 @@ dist-ssr
 coverage
 *.local
 *.env*
-!.env.example
 
 # Editor directories and files
 .vscode/*
@@ -28,5 +27,7 @@ coverage
 
 *.md
 !README.md
+!.github/pull_request_template.md
+!.env.example
 
 big.json
