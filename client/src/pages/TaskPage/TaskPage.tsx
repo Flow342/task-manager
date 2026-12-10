@@ -62,7 +62,10 @@ const TaskPage: FC = () => {
         }
     };
 
-    const getUser = async (
+    useEffect(() => {
+        const dateNow = new Date().getTime();
+        setDate(dateNow);
+        const getUser = async (
         id: string,
         setUser: Dispatch<SetStateAction<TUser | undefined>>
     ) => {
@@ -71,12 +74,8 @@ const TaskPage: FC = () => {
         });
         setUser(userIdBy.data);
     };
-
-    useEffect(() => {
-        const dateNow = new Date().getTime();
-        setDate(dateNow);
         try {
-            onSnapshot(
+            const unsubscribe = onSnapshot(
                 doc(
                     db,
                     "projects",
@@ -94,10 +93,11 @@ const TaskPage: FC = () => {
                     }
                 }
             );
+            return () => unsubscribe()
         } catch (err) {
             console.log(err);
         }
-    }, []);
+    }, [params.id, user.userProjectId, getUserById]);
 
     const passedTime = (createdAt: number) => {
         const time = Math.floor((date - Number(createdAt)) / 86400000);
