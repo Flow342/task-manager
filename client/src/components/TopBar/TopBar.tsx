@@ -21,23 +21,24 @@ const TopBar = () => {
     const dispatch = useDispatch();
     const navigate = useNavigate();
 
-    const getTitle = async () => {
-        try {
+    useEffect(() => {
+        const getTitle = async () => {
             if (user.userProjectId) {
                 const proj = await getProject({
                     userProjectId: user.userProjectId,
                 });
                 setTitle(proj.data?.title as string);
             }
+    };
+        try {
+            getTitle();
         } catch (err) {
             console.log(err);
         }
-    };
-
+    }, [user.userProjectId, getProject]);
     useEffect(() => {
-        getTitle();
-        document.title = title;
-    }, [user.userProjectId]);
+            document.title = title
+    }, [title])
 
     const userSignOut = async () => {
         try {

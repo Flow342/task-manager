@@ -3,13 +3,13 @@ import styles from "./SideBarItem.module.sass";
 
 type props = {
     text: string;
-    onClick: (e: any) => void;
+    onClick: (e: React.MouseEvent) => void;
     icon: ReactNode;
     isWide: boolean;
 };
 
 const SideBarItem: FC<props> = ({ text, onClick, icon, isWide }) => {
-    return (
+    return ( 
         <div
             title={isWide ? undefined : text}
             onClick={(e) => onClick(e)}

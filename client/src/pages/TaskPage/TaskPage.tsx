@@ -10,7 +10,7 @@ import styles from "./TaskPage.module.sass";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
-import { TTask, TUser } from "../../interfaces/interfaces";
+import { TTask, TUser, TASK_STATUSES} from "../../interfaces/interfaces";
 import { AiOutlineDelete, AiOutlineSend, AiOutlineUser } from "react-icons/ai";
 import { deleteDoc, doc, onSnapshot, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase";
@@ -62,7 +62,10 @@ const TaskPage: FC = () => {
         }
     };
 
-    const getUser = async (
+    useEffect(() => {
+        const dateNow = new Date().getTime();
+        setDate(dateNow);
+        const getUser = async (
         id: string,
         setUser: Dispatch<SetStateAction<TUser | undefined>>
     ) => {
@@ -71,12 +74,8 @@ const TaskPage: FC = () => {
         });
         setUser(userIdBy.data);
     };
-
-    useEffect(() => {
-        const dateNow = new Date().getTime();
-        setDate(dateNow);
         try {
-            onSnapshot(
+            const unsubscribe = onSnapshot(
                 doc(
                     db,
                     "projects",
@@ -94,10 +93,11 @@ const TaskPage: FC = () => {
                     }
                 }
             );
+            return () => unsubscribe()
         } catch (err) {
             console.log(err);
         }
-    }, []);
+    }, [params.id, user.userProjectId, getUserById]);
 
     const passedTime = (createdAt: number) => {
         const time = Math.floor((date - Number(createdAt)) / 86400000);
@@ -152,7 +152,7 @@ const TaskPage: FC = () => {
     //     return 0;
     // };
 
-    const statusValues = ["Todo", "In Progress", "In Review", "Done"];
+    const statusValues = TASK_STATUSES;
 
     return (
         <div className={styles.wrapper}>
@@ -186,7 +186,7 @@ const TaskPage: FC = () => {
                 {user.id === taskData?.clientId && (
                     <div
                         onClick={(e) => {
-                            e.stopPropagation(), setOtherVisible(!otherVisible);
+                            e.stopPropagation(); setOtherVisible(!otherVisible);
                         }}
                         className={styles.header_other}
                     >

@@ -93,7 +93,7 @@ const CreateTaskForm: FC<TCreateTaskForm> = ({
         }
     };
 
-    const changeFolderSelect = (e: any) => {
+    const changeFolderSelect = (e: React.MouseEvent) => {
         e.preventDefault();
         setIsNewFolder(!isNewFolder);
         setFolder("");
@@ -170,7 +170,7 @@ const CreateTaskForm: FC<TCreateTaskForm> = ({
                     min={date.toISOString().split("T")[0]}
                 />
             </div>
-            {testers.length && (
+            {testers.length !==0 && (
                 <FormSelectUser
                     req={false}
                     setUser={setTester}
@@ -178,7 +178,7 @@ const CreateTaskForm: FC<TCreateTaskForm> = ({
                     title="Tester"
                 />
             )}
-            {performers.length && (
+            {performers.length !==0 && (
                 <FormSelectUser
                     req={false}
                     setUser={setPerformer}

@@ -33,7 +33,7 @@ export const userApi = createApi({
             queryFn: async ({
                 email,
                 pass,
-            }): Promise<{ data?: AuthResponse; error?: any }> => {
+            }) => {
                 try {
                     const userCredential = await signInWithEmailAndPassword(
                         auth,
@@ -54,7 +54,7 @@ export const userApi = createApi({
                 email,
                 pass,
                 name,
-            }): Promise<{ data?: AuthResponse; error?: any }> => {
+            }) => {
                 try {
                     const userCredential = await createUserWithEmailAndPassword(
                         auth,
@@ -81,7 +81,7 @@ export const userApi = createApi({
         getUserById: build.mutation<TUser, { userId: string }>({
             queryFn: async ({
                 userId,
-            }): Promise<{ data?: TUser; error?: any }> => {
+            })=> {
                 try {
                     const user = await getDoc(doc(db, "users", userId));
 
@@ -94,7 +94,7 @@ export const userApi = createApi({
         getProjectById: build.mutation<TProject, { userProjectId: string }>({
             queryFn: async ({
                 userProjectId,
-            }): Promise<{ data?: TProject; error?: any }> => {
+            }) => {
                 try {
                     const proj = await getDoc(
                         doc(db, "projects", userProjectId as string)
