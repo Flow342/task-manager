@@ -186,7 +186,7 @@ const TaskPage: FC = () => {
                 {user.id === taskData?.clientId && (
                     <div
                         onClick={(e) => {
-                            e.stopPropagation(), setOtherVisible(!otherVisible);
+                            e.stopPropagation(); setOtherVisible(!otherVisible);
                         }}
                         className={styles.header_other}
                     >
