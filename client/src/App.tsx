@@ -21,7 +21,7 @@ function App() {
             onAuth({ user, dispatch });
         });
         return () => unsubscribe()
-    }, []);
+    }, [dispatch]);
 
     return (
         <BrowserRouter>
