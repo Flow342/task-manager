@@ -8,7 +8,7 @@ export type TUser = {
 
 export type TComment = {
     comment: string;
-    senderid: string;
+    senderId: string;
     senderName: string;
     createdAt: string;
 };
@@ -35,5 +35,3 @@ export type TProject = {
     users: TUser[];
     tasks: TTask[];
 };
-
-export type IProjects = IProjects[];

@@ -26,7 +26,7 @@ const userSlice = createSlice({
     name: "user",
     initialState,
     reducers: {
-        setUser(state, action) {
+        setUser(state, action: PayloadAction<Partial<IStateData>>) {
             return { ...state, ...action.payload };
         },
         setUserName(state, action: PayloadAction<string | null>) {
