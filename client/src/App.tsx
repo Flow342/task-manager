@@ -17,9 +17,10 @@ function App() {
     const isUser = userState.email;
 
     useEffect(() => {
-        onAuthStateChanged(auth, (user) => {
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
             onAuth({ user, dispatch });
         });
+        return () => unsubscribe()
     }, []);
 
     return (
