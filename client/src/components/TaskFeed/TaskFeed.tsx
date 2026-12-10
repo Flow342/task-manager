@@ -10,10 +10,11 @@ import { db } from "../../firebase";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import Loader from "../../UI/Loader/Loader";
-import { TTask, TUser } from "../../interfaces/interfaces";
+import { TaskStatus, TTask, TUser } from "../../interfaces/interfaces";
 import TasksColumn from "../TasksColumn/TasksColumn";
 import { DndContext, DragEndEvent } from "@dnd-kit/core";
 import { updateTaskStatusOnServer } from "../../utils/updateTaskStatus";
+import { TASK_STATUSES } from "../../interfaces/interfaces";
 
 const TaskFeed: FC = () => {
     const user = useSelector((state: RootState) => state.user);
@@ -22,7 +23,7 @@ const TaskFeed: FC = () => {
     const [loading, setLoading] = useState<boolean>(true);
     const feedRef = useRef<HTMLDivElement>(null);
 
-    const statuses = ["Todo", "In Progress", "In Review", "Done"];
+    const statuses = TASK_STATUSES;
 
     const getUsers = async () => {
         const projUsers = await getDocs(
@@ -76,11 +77,7 @@ const TaskFeed: FC = () => {
             return;
         }
 
-        const newStatus = over.id as
-            | "done"
-            | "Todo"
-            | "in progress"
-            | "in review";
+        const newStatus = over.id as TaskStatus
 
         const currentTask = tasks.find((task) => task.id === String(active.id));
 

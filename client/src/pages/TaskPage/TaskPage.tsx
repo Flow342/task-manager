@@ -10,7 +10,7 @@ import styles from "./TaskPage.module.sass";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
-import { TTask, TUser } from "../../interfaces/interfaces";
+import { TTask, TUser, TASK_STATUSES} from "../../interfaces/interfaces";
 import { AiOutlineDelete, AiOutlineSend, AiOutlineUser } from "react-icons/ai";
 import { deleteDoc, doc, onSnapshot, updateDoc } from "firebase/firestore";
 import { db } from "../../firebase";
@@ -152,7 +152,7 @@ const TaskPage: FC = () => {
     //     return 0;
     // };
 
-    const statusValues = ["Todo", "In Progress", "In Review", "Done"];
+    const statusValues = TASK_STATUSES;
 
     return (
         <div className={styles.wrapper}>

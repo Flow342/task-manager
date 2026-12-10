@@ -21,16 +21,13 @@ export type TTask = {
     createdAt: string;
     deadline: string;
     comments: TComment[];
-    status:
-        | "Todo"
-        | "in progress"
-        | "in review"
-        | "testing"
-        | "done"
-        | "released";
+    status: TaskStatus;
     folder: string;
     id: string;
 };
+
+export const TASK_STATUSES = ["Todo", "In Progress", "In Review", "Done"] as const
+export type TaskStatus = (typeof TASK_STATUSES)[number]
 
 export type TProject = {
     title: string;
